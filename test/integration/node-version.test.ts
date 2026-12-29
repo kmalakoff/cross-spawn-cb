@@ -26,7 +26,7 @@ const OPTIONS = {
 
 import * as resolveVersions from 'node-resolve-versions';
 
-const VERSIONS = resolveVersions.sync('>=0.8', { range: 'major,even' });
+const VERSIONS = resolveVersions.sync('>=0.8', { range: 'major,lts' });
 
 import spawn from 'cross-spawn-cb';
 // VERSIONS.splice(0, VERSIONS.length, 'v0.8.28')
