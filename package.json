@@ -52,7 +52,7 @@
     "node-version-use": "*",
     "node-version-utils": "^1.0.2",
     "ts-dev-stack": "*",
-    "tsds-config": "^1.0.4"
+    "tsds-config": "*"
   },
   "engines": {
     "node": ">=0.8"

@@ -11,7 +11,7 @@ import type { ChildProcess, SpawnSyncReturns } from 'child_process';
 import cp from 'child_process';
 import { hookChildProcess, notFoundError, verifyENOENT, verifyENOENTSync } from './enoent.ts';
 import { parse } from './parse.ts';
-import spawnSyncCompat from './spawnSync.ts';
+import spawnSyncCompat from './spawn-sync.ts';
 import type { Parsed, ShimSpawnOptions } from './types.ts';
 
 function spawn(command: string, args?: string[] | ShimSpawnOptions, options?: ShimSpawnOptions): ChildProcess {
@@ -32,7 +32,7 @@ function spawnSync(command: string, args?: string[] | ShimSpawnOptions, options?
 export default spawn;
 
 // Named exports matching cross-spawn's API
-// Internal APIs used by crossSpawn.ts
+// Internal APIs used by cross-spawn.ts
 export { parse as _parse, spawn, spawnSync as sync };
 export const _enoent = {
   hookChildProcess,

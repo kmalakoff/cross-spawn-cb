@@ -1,5 +1,5 @@
-import crossSpawn from './crossSpawn.ts';
-import spawnSync from './spawnSync.ts';
+import crossSpawn from './cross-spawn.ts';
+import spawnSync from './spawn-sync.ts';
 import type { SpawnCallback, SpawnOptions, SpawnResult } from './types.ts';
 import worker from './workers/async.ts';
 

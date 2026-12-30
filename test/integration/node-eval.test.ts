@@ -1,6 +1,5 @@
 import assert from 'assert';
 import { execFile } from 'child_process';
-import { sync } from 'cross-spawn-cb';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -12,7 +11,7 @@ const root = path.join(__dirname, '..', '..');
 const [nodeMajor, nodeMinor] = process.versions.node.split('.').map(Number);
 // import() of a file or package needs 12.17 or 13.2; below that the build cannot be loaded as ES modules at all
 const canImportESM = nodeMajor > 13 || (nodeMajor === 13 && nodeMinor >= 2) || (nodeMajor === 12 && nodeMinor >= 17);
-const expected = String(sync(process.execPath, ['-p', '21 * 2'], { encoding: 'utf8' }).stdout).trim();
+const expected = '42';
 
 function evalScript(script: string, cwd: string, callback: (err?: Error) => void, cleanup?: () => void) {
   execFile(process.execPath, ['-e', script], { cwd, encoding: 'utf8' }, (err, stdout, stderr) => {
@@ -26,7 +25,7 @@ function evalScript(script: string, cwd: string, callback: (err?: Error) => void
   });
 }
 
-const body = "var f = m.default || m; f(process.execPath, ['-p', '21 * 2'], { encoding: 'utf8' }, function (err, res) { out(err ? String(err) : String(res.stdout).trim()); });";
+const body = "var f = m.default || m; f(process.execPath, ['-e', 'console.log(21 * 2)'], { encoding: 'utf8' }, function (err, res) { out(err ? String(err) : String(res.stdout).trim()); });";
 
 describe('node -e', () => {
   it('cjs build by name', (done) => {

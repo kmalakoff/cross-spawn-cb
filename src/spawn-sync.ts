@@ -1,4 +1,4 @@
-import crossSpawn from './crossSpawn.ts';
+import crossSpawn from './cross-spawn.ts';
 import type { SpawnResult, SpawnSyncOptions } from './types.ts';
 import worker from './workers/sync.ts';
 
